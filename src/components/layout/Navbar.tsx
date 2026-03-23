@@ -8,12 +8,9 @@ import {
   Briefcase,
   MessageCircle,
   LayoutGrid,
-  Sun,
-  Moon,
   Bell,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { useTheme } from "@/contexts/ThemeContext";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { cn, focusRing, transitionInteractive, pressable } from "@/lib/utils";
@@ -29,7 +26,6 @@ const navLinks = [
 export function Navbar() {
   const pathname = usePathname();
   const { user, signOut } = useAuth();
-  const { theme, resolvedTheme, setTheme } = useTheme();
 
   return (
     <header className="border-b border-[var(--border)]/60 bg-[var(--surface)]">
@@ -81,25 +77,6 @@ export function Navbar() {
           >
             <Bell className="w-[18px] h-[18px] text-[var(--muted)]" strokeWidth={1.5} />
           </Link>
-          <button
-            type="button"
-            onClick={() =>
-              setTheme(theme === "system" ? "light" : theme === "light" ? "dark" : "system")
-            }
-            className={cn(
-              "p-2.5 rounded-xl hover:bg-[var(--surface-hover)]",
-              transitionInteractive,
-              focusRing,
-              pressable
-            )}
-            aria-label="Toggle theme"
-          >
-            {resolvedTheme === "dark" ? (
-              <Sun className="w-[18px] h-[18px] text-[var(--muted)]" strokeWidth={1.5} />
-            ) : (
-              <Moon className="w-[18px] h-[18px] text-[var(--muted)]" strokeWidth={1.5} />
-            )}
-          </button>
 
           {user ? (
             <div className="flex items-center gap-3">

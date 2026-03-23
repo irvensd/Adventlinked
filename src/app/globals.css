@@ -22,6 +22,7 @@
   --shadow-lg: 0 8px 24px rgba(0,0,0,0.06);
 }
 
+/* Dark mode palette — disabled (light mode only). Re-enable when restoring theme toggle.
 .dark {
   --background: #0c0f0e;
   --foreground: #fafaf9;
@@ -43,6 +44,7 @@
   --shadow-md: 0 4px 12px rgba(0,0,0,0.25);
   --shadow-lg: 0 8px 24px rgba(0,0,0,0.3);
 }
+*/
 
 @theme inline {
   --color-background: var(--background);
